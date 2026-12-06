@@ -1,8 +1,8 @@
-# Dual-Pump Automation & IoT Monitoring System (Labtek IX C)
+# Dual-Pump Automation & IoT Monitoring System
 
-An end-to-end industrial automation, electrical control, and real-time telemetry solution designed for the water transfer pump system at **Labtek IX C, Institut Teknologi Bandung (ITB)**. 
+An end-to-end industrial automation, electrical control, and real-time telemetry solution designed for the water transfer pump system
 
-This project bridges Operational Technology (OT) and Information Technology (IT) by integrating a **Schneider Modicon M221 PLC** with a lightweight Python/SQLite data logger, a **Streamlit** analytics dashboard, and automated **Telegram/WhatsApp** alerting.
+This project bridges Operational Technology (OT) and Information Technology (IT) by integrating a **Schneider Modicon M221 PLC** with a lightweight Python/SQLite data logger, a **Streamlit** analytics dashboard, and automated **Telegram** alerting.
 
 ![Dashboard Preview](docs/photos/dashboard-preview.png)
 
@@ -22,7 +22,7 @@ This project bridges Operational Technology (OT) and Information Technology (IT)
 
 ### 3. Web Dashboard & Remote Alerting
 * **Streamlit Analytics UI:** Displays live pump status, running-hour comparisons, pump cycle intervals, and estimated operational cost/energy savings.
-* **Resilient Bot Notifications:** Routes instant fault alerts and remote status commands to Telegram via **Cloudflare Workers** (bypassing local API handshake/rate-limit constraints) alongside WhatsApp notifications via **WAHA**.
+* **Resilient Bot Notifications:** Routes instant fault alerts and remote status commands to Telegram via **Cloudflare Workers** (bypassing local API handshake/rate-limit constraints).
 
 ---
 
