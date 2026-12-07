@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.env
+*.db
+*.sqlite
+*.sqlite3
+logs/
+__pycache__/
+
+PLC_IP=192.168.x.x
+PLC_PORT=502
+TELEGRAM_TOKEN=123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ
+TELEGRAM_CHAT_ID=-1001234567890
+TELEGRAM_API_BASE=https://your-worker.workers.dev
