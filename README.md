@@ -4,7 +4,7 @@ An end-to-end industrial automation, electrical control, and real-time telemetry
 
 This project bridges Operational Technology (OT) and Information Technology (IT) by integrating a **Schneider Modicon M221 PLC** with a lightweight Python/SQLite data logger, a **Streamlit** analytics dashboard, and automated **Telegram** alerting.
 
-![Dashboard Preview](docs/Dashboard Gedung.png)
+![Dashboard Preview](docs/dashboard_preview.png)
 
 ---
 
