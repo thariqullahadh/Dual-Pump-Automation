@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 
 load_dotenv(os.path.expanduser("~/.env"))
 
-st.set_page_config(page_title="Monitoring Pompa Terpusat ITB", layout="wide")
+st.set_page_config(page_title="Monitoring Pompa Terpusat", layout="wide")
 st.markdown("""
 <style>
     section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] { gap: 0.45rem; }
@@ -67,12 +67,12 @@ CLIENT_IP, ONLINE_IPS = track_ip()
 
 
 # --- PROTEKSI LOGIN DASHBOARD ---
-DASHBOARD_PASSWORD = os.getenv("Labtek9C_Dashboard_Pass", "")
+DASHBOARD_PASSWORD = os.getenv("GedungA_Dashboard_Pass", "")
 if "authenticated" not in st.session_state:
     st.session_state.authenticated = False
 
 if not st.session_state.authenticated:
-    st.title("Monitoring Pompa Terpusat ITB")
+    st.title("Monitoring Pompa Terpusat")
     with st.form("login_form"):
         pwd = st.text_input("Masukkan Password Akses:", type="password")
         submitted = st.form_submit_button("Masuk")
@@ -87,8 +87,8 @@ if not st.session_state.authenticated:
 # --- LOAD KONFIGURASI GEDUNG ---
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SITES = [
-    {"id": "labtek", "name": "Labtek IX C", "short_name": "Labtek IX C", "status": "active", "ip": os.getenv("Labtek9C_IP", ""), "db_file": "plc_data.db", "view_script": "view_labtek.py"},
-    {"id": "kimia", "name": "Gedung Kimia", "short_name": "Gedung Kimia", "status": "planned", "ip": "10.9.x.x", "db_file": "plc_kimia.db", "view_script": "view_kimia.py"},
+    {"id": "labtek", "name": "Gedung A", "short_name": "Gedung A", "status": "active", "ip": os.getenv("Gedung_A_IP", ""), "db_file": "plc_data.db", "view_script": "view_gedunga.py"},
+    {"id": "kimia", "name": "Gedung B", "short_name": "Gedung B", "status": "planned", "ip": "10.9.x.x", "db_file": "plc_gedungb.db", "view_script": "view_gedungb.py"},
 ]
 
 @st.cache_data
