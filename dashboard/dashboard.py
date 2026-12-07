@@ -52,7 +52,7 @@ def track_ip():
     if ip == "Unknown":
         try:
             import subprocess
-            out = subprocess.check_output(["ss", "-tnH", "state", "established", f"( sport = :{os.getenv('Labtek9C_Streamlit_Port', '8501')} )"], text=True, timeout=1)
+            out = subprocess.check_output(["ss", "-tnH", "state", "established", f"( sport = :{os.getenv('GedungA_Streamlit_Port', '8501')} )"], text=True, timeout=1)
             peers = [ln.split()[3].rsplit(":", 1)[0].strip("[]") for ln in out.splitlines() if len(ln.split()) >= 4]
             if peers:
                 ip = peers[-1]
