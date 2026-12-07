@@ -6,7 +6,7 @@ import pandas as pd
 import streamlit as st
 from streamlit.web.server.websocket_headers import _get_websocket_headers
 
-st.set_page_config(page_title="Monitoring Pompa Air - ITB", layout="wide")
+st.set_page_config(page_title="Monitoring Pompa Air", layout="wide")
 
 
 def get_client_ip() -> str:
@@ -41,7 +41,7 @@ builtins.CLIENT_IP = client_ip
 
 
 def home_page():
-    st.title("Overview Sistem Pompa Kampus — ITB")
+    st.title("Overview Sistem Pompa")
     st.caption("Monitoring Terpusat Utilitas Air Bersih & Booster Pump")
 
     base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -52,11 +52,11 @@ def home_page():
 
     with col_a:
         with st.container(border=True):
-            st.subheader("?? Labtek IX C")
+            st.subheader("?? Gedung A")
             st.caption("Transfer Pump GWT ? Rooftank (PLC Omron CP2E)")
-            if os.path.exists(labtek_db):
+            if os.path.exists(gedunga_db):
                 try:
-                    conn = sqlite3.connect(labtek_db, timeout=5)
+                    conn = sqlite3.connect(gedung_db, timeout=5)
                     row = pd.read_sql_query(
                         "SELECT * FROM pump_logs WHERE Log_Type != 'DISCONNECTED' ORDER BY id DESC LIMIT 1",
                         conn,
@@ -78,24 +78,24 @@ def home_page():
                     else:
                         st.info("Database terbentuk, menunggu data log pertama.")
                 except Exception as e:
-                    st.warning(f"Gagal membaca database Labtek IX C: {e}")
+                    st.warning(f"Gagal membaca database Gedung A: {e}")
             else:
                 st.warning("Database `plc_data.db` belum ditemukan.")
 
     with col_b:
         with st.container(border=True):
-            st.subheader("?? Gedung Kimia")
+            st.subheader("?? Gedung B")
             st.caption("Multi-Pump Booster VSD Schneider ATV12HU22M2")
             if os.path.exists(kimia_db):
                 st.metric("Status Operasional", "? ONLINE", "Database Telemetry Aktif")
             else:
-                st.metric("Status Operasional", "?? INSTALASI & PEMROGRAMAN", "Menunggu Koneksi Panel ke Jaringan ITB")
+                st.metric("Status Operasional", "?? INSTALASI & PEMROGRAMAN", "Menunggu Koneksi Panel ke Jaringan")
 
 
 pg = st.navigation([
     st.Page(home_page, title="Home", icon="??", default=True),
-    st.Page("view_labtek.py", title="Dashboard Pompa Labtek IX C", icon="??"),
-    st.Page("view_kimia.py", title="Dashboard Pompa Gedung Kimia", icon="??"),
+    st.Page("view_labtek.py", title="Dashboard Pompa Gedung B", icon="??"),
+    st.Page("view_kimia.py", title="Dashboard Pompa Gedung B", icon="??"),
 ])
 
 st.sidebar.divider()
